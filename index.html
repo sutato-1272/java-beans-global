@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    
+    <title>Java Beans Global Supply | Premium Coffee B2B</title>
+    <meta name="description" content="Premium international B2B supplier of green and roasted coffee beans. Massive supply chain capacity and global logistics. A premium B2B web architecture demo.">
+    <meta name="keywords" content="B2B Coffee Supplier, Wholesale Coffee Beans, Green Arabica, Coffee Export, Java Beans Global Supply">
+    <meta name="author" content="Sutato Digital Group">
+    
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#0d0a08">
+
+    <link rel="preload" as="image" href="hero-coffee.webp" fetchpriority="high">
+
+    <style>
+        :root { 
+            --coffee-gold: #c29b62; 
+            --coffee-dark: #2c1e16;
+            --bg-dark: #0d0a08; 
+            --card-glass: rgba(255, 255, 255, 0.03); 
+            --text-muted: #a1a1aa;
+        }
+        
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; font-family: 'Inter', system-ui, sans-serif; background-color: var(--bg-dark); color: #fff; overflow-x: hidden; }
+        img { max-width: 100%; height: auto; display: block; }
+        a { text-decoration: none; color: inherit; }
+
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+        .py-section { padding: 100px 0; }
+        .text-gold { color: var(--coffee-gold); }
+        .text-gradient { background: linear-gradient(to right, #fff, var(--coffee-gold)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+
+        /* HEADER */
+        .header-nav { position: fixed; top: 0; width: 100%; z-index: 100; padding: 15px 24px; display: flex; justify-content: space-between; align-items: center; background: rgba(13, 10, 8, 0.85); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid rgba(194, 155, 98, 0.1); }
+        .brand-logo img { height: 45px; width: auto; background: transparent; }
+        .nav-links { display: none; gap: 30px; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; color: var(--text-muted); }
+        .nav-links a:hover { color: var(--coffee-gold); transition: 0.3s; }
+        @media (min-width: 768px) { .nav-links { display: flex; } }
+
+        /* BTN EXPORT */
+        .btn-export { background: var(--coffee-gold); color: #000; padding: 10px 20px; font-weight: 800; font-size: 12px; border-radius: 4px; text-transform: uppercase; letter-spacing: 1px; transition: 0.3s; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; border: none; font-family: inherit; }
+        .btn-export:hover { background: #fff; transform: translateY(-2px); box-shadow: 0 5px 15px rgba(194, 155, 98, 0.3); }
+
+        /* HERO */
+        .hero-section { position: relative; min-height: 100vh; display: flex; align-items: center; justify-content: center; text-align: center; padding: 0 20px; overflow: hidden; }
+        .bg-layer-hero { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; opacity: 0.5; }
+        .overlay-layer-hero { position: absolute; inset: 0; background: linear-gradient(rgba(13,10,8,0.4), rgba(13,10,8,0.95)); z-index: -1; }
+        .hero-content { position: relative; z-index: 1; margin-top: 60px; }
+        
+        .badge-corporate { background: rgba(194, 155, 98, 0.1); border: 1px solid var(--coffee-gold); color: var(--coffee-gold); padding: 6px 12px; border-radius: 20px; font-size: 11px; font-weight: 700; display: inline-block; margin-bottom: 20px; letter-spacing: 1px; }
+
+        .hero-title { font-size: clamp(35px, 6vw, 75px); font-weight: 900; line-height: 1.1; margin-bottom: 20px; letter-spacing: -1px; }
+        .hero-desc { max-width: 600px; margin: 0 auto 30px; color: #ccc; font-size: 15px; line-height: 1.6; font-weight: 300; }
+
+        /* BENTO GRID */
+        .bento-grid { display: grid; grid-template-columns: 1fr; gap: 20px; margin-top: 60px; }
+        @media (min-width: 768px) { .bento-grid { grid-template-columns: repeat(12, 1fr); } }
+        
+        .card { background: var(--card-glass); border: 1px solid rgba(255,255,255,0.05); border-radius: 12px; padding: 30px; transition: 0.3s; overflow: hidden; position: relative; }
+        .card:hover { border-color: rgba(194, 155, 98, 0.3); transform: translateY(-5px); }
+
+        .card-about { grid-column: span 12; display: flex; flex-direction: column; gap: 20px; }
+        @media (min-width: 768px) { .card-about { grid-column: span 8; flex-direction: row; align-items: center; } }
+        .card-about img { width: 100%; height: 250px; object-fit: cover; border-radius: 8px; }
+        @media (min-width: 768px) { .card-about img { width: 50%; height: 300px; } }
+
+        .card-cert { grid-column: span 12; text-align: center; display: flex; flex-direction: column; justify-content: center; background: linear-gradient(135deg, rgba(194, 155, 98, 0.1), rgba(0,0,0,0)); }
+        @media (min-width: 768px) { .card-cert { grid-column: span 4; } }
+
+        .card-product { grid-column: span 12; text-align: center; }
+        @media (min-width: 768px) { .card-product { grid-column: span 4; } }
+        .card-product img { width: 100%; height: 200px; object-fit: cover; margin-bottom: 15px; border-radius: 8px; }
+
+        /* EXPORT DESTINATIONS SILO */
+        .export-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; margin-top: 30px; }
+        @media (min-width: 768px) { .export-grid { grid-template-columns: repeat(4, 1fr); } }
+        .export-link { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 20px; background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.05); border-radius: 8px; transition: 0.3s; color: #fff; font-weight: 700; font-size: 14px; cursor: pointer; }
+        .export-link:hover { background: rgba(194, 155, 98, 0.1); border-color: var(--coffee-gold); color: var(--coffee-gold); }
+        
+        .country-badge { background: rgba(194, 155, 98, 0.1); color: var(--coffee-gold); border: 1px solid var(--coffee-gold); padding: 6px 14px; border-radius: 4px; font-size: 14px; font-weight: 900; letter-spacing: 2px; margin-bottom: 12px; display: inline-block; transition: 0.3s; }
+        .export-link:hover .country-badge { background: var(--coffee-gold); color: #000; }
+
+        .footer { text-align: center; padding: 50px 20px; border-top: 1px solid rgba(255,255,255,0.05); margin-top: 80px; font-size: 12px; color: #666; }
+    </style>
+    
+    <script>
+        // SCRIPT UNTUK LEAD TRAP PORTFOLIO
+        function triggerPortfolioAlert() {
+            alert("✨ LIVE PORTFOLIO DEMO ✨\n\nWebsite eksklusif dengan skor performa 100/100 ini dirancang khusus oleh Sutato Digital Group.\n\nIngin membangun arsitektur website super cepat dan mewah seperti ini untuk bisnis B2B Anda?\n\nHubungi Webmaster (WA): +62 852-8321-2205");
+        }
+    </script>
+</head>
+<body>
+
+    <header class="header-nav">
+        <div class="brand-logo">
+            <img src="logo.webp" alt="Java Beans Global Supply premium coffee B2B corporate logo">
+        </div>
+        <nav class="nav-links">
+            <a href="#about">Infrastructure</a>
+            <a href="#products">Commodities</a>
+            <a href="#export">Global Logistics</a>
+        </nav>
+        <button onclick="triggerPortfolioAlert()" class="btn-export" aria-label="Inquire Now">Partner With Us</button>
+    </header>
+
+    <section class="hero-section">
+        <img src="hero-coffee.webp" alt="Epic sunrise drone landscape photography of terraced coffee plantation in Java Indonesia" class="bg-layer-hero" fetchpriority="high">
+        <div class="overlay-layer-hero"></div>
+        
+        <div class="hero-content">
+            <div class="badge-corporate">🌍 GLOBAL COFFEE SUPPLIER</div>
+            <h1 class="hero-title">PREMIUM COFFEE <br><span class="text-gradient">B2B SUPPLY CHAIN.</span></h1>
+            <p class="hero-desc">Connecting the world's finest coffee plantations directly to global distributors and massive roasting facilities. Reliability at scale.</p>
+            <button onclick="triggerPortfolioAlert()" class="btn-export" style="padding: 15px 30px; font-size: 14px;" aria-label="Request Catalog">REQUEST WHOLESALE CATALOG</button>
+        </div>
+    </section>
+
+    <section id="about" class="container py-section">
+        <h2 style="font-size: 32px; font-weight: 900; margin-bottom: 10px;">Massive <span class="text-gold">Infrastructure</span></h2>
+        <p style="color: var(--text-muted); font-size: 14px;">Built for high-volume international commodity trading.</p>
+
+        <div class="bento-grid">
+            <div class="card card-about">
+                <img src="warehouse.webp" alt="Cinematic interior view of modern coffee warehouse with stacked burlap sacks and roasting machinery" loading="lazy">
+                <div>
+                    <h3 style="font-size: 24px; color: var(--coffee-gold); margin-bottom: 15px;">Industrial Scale Processing</h3>
+                    <p style="color: #aaa; font-size: 14px; line-height: 1.7; margin-bottom: 15px;">Our modern processing facilities and highly optimized warehouse logistics ensure that thousands of metric tons of coffee are sorted, stored, and shipped under pristine conditions.</p>
+                    <span style="font-size: 12px; font-weight: bold; color: #fff; border-bottom: 1px solid var(--coffee-gold); padding-bottom: 2px;">JAVA BEANS DISTRIBUTION CENTER</span>
+                </div>
+            </div>
+
+            <div class="card card-cert">
+                <h3 style="font-size: 20px; margin-bottom: 10px;">Unmatched Capacity</h3>
+                <p style="color: #aaa; font-size: 13px; line-height: 1.6; margin-bottom: 20px;">We guarantee consistent supply for massive enterprise demands across continents.</p>
+                <div style="background: rgba(0,0,0,0.5); padding: 15px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.1); margin-bottom: 10px;">
+                    <strong style="color: var(--coffee-gold); font-size: 14px; display: block;">10,000+ MT</strong>
+                    <span style="font-size: 11px; color: #888;">Annual Export Volume</span>
+                </div>
+                <div style="background: rgba(0,0,0,0.5); padding: 15px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.1);">
+                    <strong style="color: var(--coffee-gold); font-size: 14px; display: block;">ISO 9001 Certified</strong>
+                    <span style="font-size: 11px; color: #888;">Quality Management</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="products" class="container py-section" style="padding-top: 0;">
+        <h2 style="font-size: 32px; font-weight: 900; margin-bottom: 10px; text-align: center;">Core <span class="text-gold">Commodities</span></h2>
+        <p style="color: var(--text-muted); font-size: 14px; text-align: center; margin-bottom: 40px;">Sourcing the finest beans for global roasteries.</p>
+
+        <div class="bento-grid" style="margin-top: 0;">
+            <div class="card card-product">
+                <img src="green-beans.webp" alt="Macro photography of sorted green Arabica coffee beans inside a jute sack" loading="lazy">
+                <h3 style="font-size: 18px; margin-bottom: 5px;">Premium Green Beans</h3>
+                <p style="color: #888; font-size: 12px; margin-bottom: 15px;">Grade 1 Arabica & Robusta</p>
+            </div>
+            <div class="card card-product">
+                <img src="roasted-beans.webp" alt="Macro photography of dark oily roasted coffee beans in burlap sack" loading="lazy">
+                <h3 style="font-size: 18px; margin-bottom: 5px;">Industrial Roasted</h3>
+                <p style="color: #888; font-size: 12px; margin-bottom: 15px;">Custom Roast Profiles (B2B)</p>
+            </div>
+            <div class="card card-product">
+                <img src="shipping-container.webp" alt="Global logistics scene showing sunset at port with dark metallic Java Beans Global Supply shipping container" loading="lazy">
+                <h3 style="font-size: 18px; margin-bottom: 5px;">FCL Logistics</h3>
+                <p style="color: #888; font-size: 12px; margin-bottom: 15px;">Full Container Load Shipping</p>
+            </div>
+        </div>
+        
+        <div class="card" style="margin-top: 20px; text-align: center; background: rgba(194, 155, 98, 0.05);">
+            <h3 style="font-size: 24px; color: var(--coffee-gold); margin-bottom: 10px;">Contract Farming & Wholesale</h3>
+            <p style="color: #ccc; font-size: 14px; max-width: 600px; margin: 0 auto 20px;">We offer long-term contracts and secure supply lines for large-scale coffee distributors, supermarket chains, and multinational roasteries.</p>
+            <button onclick="triggerPortfolioAlert()" class="btn-export" aria-label="Contact Procurement">CONTACT PROCUREMENT</button>
+        </div>
+    </section>
+
+    <section id="export" class="container py-section" style="padding-top: 0;">
+        <div style="background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0)); border: 1px solid rgba(255,255,255,0.05); border-radius: 12px; padding: 50px 30px; text-align: center;">
+            <h2 style="font-size: 28px; font-weight: 900; margin-bottom: 15px;">Global <span class="text-gold">Logistics</span></h2>
+            <p style="color: #aaa; font-size: 14px; max-width: 500px; margin: 0 auto;">Seamless shipping to major international ports. Select your region below to speak with our export specialists.</p>
+            
+            <div class="export-grid">
+                <a href="#" onclick="triggerPortfolioAlert(); return false;" class="export-link" aria-label="Export to North America">
+                    <span class="country-badge">US/CA</span>
+                    North America
+                </a>
+                <a href="#" onclick="triggerPortfolioAlert(); return false;" class="export-link" aria-label="Export to Europe">
+                    <span class="country-badge">EU</span>
+                    Europe
+                </a>
+                <a href="#" onclick="triggerPortfolioAlert(); return false;" class="export-link" aria-label="Export to Middle East">
+                    <span class="country-badge">ME</span>
+                    Middle East
+                </a>
+                <a href="#" onclick="triggerPortfolioAlert(); return false;" class="export-link" aria-label="Export to East Asia">
+                    <span class="country-badge">ASIA</span>
+                    East Asia
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <p>JAVA BEANS GLOBAL SUPPLY • PREMIUM EXPORT DEMO</p>
+        <p style="margin-top: 5px; color: #444;">Architecture & Code by Sutato Digital Group © 2026</p>
+    </footer>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            setTimeout(function() {
+                var fontLink = document.createElement('link');
+                fontLink.rel = 'stylesheet';
+                fontLink.href = 'https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800;900&display=swap';
+                document.head.appendChild(fontLink);
+            }, 3000); 
+        });
+    </script>
+</body>
+</html>
